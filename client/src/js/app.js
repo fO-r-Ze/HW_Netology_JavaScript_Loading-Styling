@@ -1,6 +1,6 @@
 import '../css/style.css';
 
-const API_URL = 'http://localhost:3000/api/data'; //'https://your-service.onrender.com/api/data';
+const API_URL =  'https://hw-netology-javascript-loading-styling.onrender.com/api/data'; // 'http://localhost:3000/api/data';
 
 const container = document.getElementById('app-container');
 const skeletonList = document.getElementById('skeleton-list');

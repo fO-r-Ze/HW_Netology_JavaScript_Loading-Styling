@@ -7,7 +7,7 @@ const DELAY_MS = 3000; // Задержка в 3 секунды для демон
 
 // Разрешаем запросы с GitHub Pages и localhost
 app.use(cors({
-  origin: '*', // Для учебного задания можно разрешить всем
+  origin: process.env.FRONTEND_URL || '*',
   credentials: true
 }));
 

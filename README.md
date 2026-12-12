@@ -5,7 +5,7 @@
 [![Deploy client to GitHub Pages](https://github.com/fO-r-Ze/HW_Netology_JavaScript_Loading-Styling/actions/workflows/deploy.yml/badge.svg)](https://github.com/fO-r-Ze/HW_Netology_JavaScript_Loading-Styling/actions/workflows/deploy.yml)
 
 - **GitHub Pages:** https://fO-r-Ze.github.io/HW_Netology_JavaScript_Loading-Styling/
-- **API (Render):** https://your-service.onrender.com/api/data
+- **API (Render):** https://hw-netology-javascript-loading-styling.onrender.com/api/data
 
 ## Возможности
 
