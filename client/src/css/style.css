@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f0f2f5;
+  /* Рисуем сетку на фоне, как на скриншоте */
+  background-image: 
+    linear-gradient(#e0e0e0 1px, transparent 1px),
+    linear-gradient(90deg, #e0e0e0 1px, transparent 1px);
+  background-size: 20px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #333;
+}
+
+/* --- Окно --- */
+.window {
+  width: 100%;
+  max-width: 500px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.window__header {
+  background: #e0e0e0;
+  padding: 12px;
+  display: flex;
+  border-bottom: 1px solid #ccc;
+}
+
+.window__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.window__dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #b0b0b0;
+}
+
+.window__content {
+  padding: 24px;
+  position: relative; /* Для позиционирования оверлея ошибки */
+  min-height: 400px;
+}
+
+/* --- Верхняя панель --- */
+.window__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  transition: opacity 0.3s ease;
+}
+
+.window__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.window__refresh {
+  background: none;
+  border: none;
+  color: #333;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* --- Скелетон (Серые блоки) --- */
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity 0.4s ease; /* Плавное затухание */
+}
+
+.skeleton-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-title {
+  width: 40%;
+  height: 16px;
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.skeleton-content {
+  display: flex;
+  gap: 16px;
+}
+
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  background: #ccc;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.skeleton-lines {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-line {
+  width: 100%;
+  height: 16px;
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.skeleton-line:last-child {
+  width: 80%;
+}
+
+/* --- Анимация пульсации скелетона --- */
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+.skeleton-list:not(.is-error) .skeleton-title,
+.skeleton-list:not(.is-error) .skeleton-avatar,
+.skeleton-list:not(.is-error) .skeleton-line {
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+/* --- Состояние ОШИБКИ --- */
+/* Когда контейнеру добавляют класс is-error, скелетон и шапка бледнеют */
+.is-error .skeleton-list,
+.is-error .window__top {
+  opacity: 0.1; /* Уменьшили прозрачность (элементы станут почти невидимыми) */
+  pointer-events: none;
+  transition: opacity 0.4s ease; /* Плавное затухание */
+}
+
+/* Оверлей с текстом ошибки */
+.error-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  transition: opacity 0.4s ease; /* Плавное затухание оставляем */
+  z-index: 10;
+}
+
+.error-overlay p {
+  margin: 4px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+/* --- Блок с данными --- */
+.hidden {
+  display: none !important;
+}
+
+.data-card {
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
